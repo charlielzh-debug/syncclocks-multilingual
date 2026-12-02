@@ -1,12 +1,3 @@
 name = "syncclocks-multilingual"
-main = "src/index.ts"
 compatibility_date = "2024-12-01"
-
-[env.production]
-vars = { ENVIRONMENT = "production" }
-
-[env.staging]
-vars = { ENVIRONMENT = "staging" }
-
-# Cloudflare Pages specific config
 pages_build_output_dir = "dist"
