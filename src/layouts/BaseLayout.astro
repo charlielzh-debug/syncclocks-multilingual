@@ -199,7 +199,9 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
     </header>
 
     <main class="site-content">
-      <slot />
+      <div class="container">
+        <slot />
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -293,6 +295,7 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
       .site-content {
         min-height: 60vh;
         padding: 3rem 0;
+        width: 100%;
       }
 
       .site-footer {
