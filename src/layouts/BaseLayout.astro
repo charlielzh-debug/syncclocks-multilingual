@@ -1,0 +1,331 @@
+---
+import { getSiteConfig } from '../config/sites';
+import { generateHreflangs } from '../config/seo';
+import { PAGES } from '../config/pages';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string[];
+  image?: string;
+  slug?: string;
+  siteId?: string;
+  schema?: any;
+}
+
+const { title, description, keywords = [], image, slug = '/', siteId, schema } = Astro.props;
+const site = getSiteConfig(siteId);
+
+// 生成所有语言版本的 hreflang
+const hreflangs = generateHreflangs(slug, [
+  { id: 'es', locale: 'es', domain: 'es.syncclocks.com' },
+  { id: 'mx', locale: 'es-MX', domain: 'mx.syncclocks.com' },
+  { id: 'sa', locale: 'ar-SA', domain: 'sa.syncclocks.com' },
+  { id: 'br', locale: 'pt-BR', domain: 'br.syncclocks.com' },
+  { id: 'en', locale: 'en', domain: 'syncclocks.com' }
+]);
+
+const canonical = `https://${site.domain}${slug}`;
+const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.domain}/og-image.png`;
+---
+
+<!DOCTYPE html>
+<html lang={site.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    <meta name="author" content="HC Electronics" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href={canonical} />
+    
+    <!-- hreflang for all language/country variants -->
+    {hreflangs.hreflangs.map(item => (
+      <link rel="alternate" hreflang={item.lang} href={item.url} />
+    ))}
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullImageUrl} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.companyName} />
+    <meta property="og:locale" content={site.locale} />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullImageUrl} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- JSON-LD Schema -->
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+    
+    <!-- Page-level styles -->
+    <style is:global>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html {
+        font-size: 16px;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: #333;
+        background: #fff;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      
+      a:hover {
+        color: #0052a3;
+      }
+      
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        line-height: 1.2;
+        margin-bottom: 1em;
+        margin-top: 1.5em;
+      }
+      
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+      h3 { font-size: 1.5rem; }
+      h4 { font-size: 1.25rem; }
+      
+      p {
+        margin-bottom: 1em;
+      }
+      
+      ul, ol {
+        margin-left: 2em;
+        margin-bottom: 1em;
+      }
+      
+      li {
+        margin-bottom: 0.5em;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1em 0;
+      }
+      
+      th, td {
+        padding: 0.75em;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      
+      th {
+        background: #f5f5f5;
+        font-weight: 600;
+      }
+      
+      code {
+        background: #f5f5f5;
+        padding: 0.2em 0.4em;
+        border-radius: 3px;
+        font-family: 'Courier New', monospace;
+      }
+      
+      pre {
+        background: #f5f5f5;
+        padding: 1em;
+        border-radius: 4px;
+        overflow-x: auto;
+        margin: 1em 0;
+      }
+      
+      blockquote {
+        border-left: 4px solid #0066cc;
+        padding-left: 1em;
+        margin: 1em 0;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="logo-section">
+          <a href="/" class="logo">
+            <span class="logo-text">HC Electronics</span>
+          </a>
+          <span class="site-name">{site.companyName}</span>
+        </div>
+        <nav class="main-nav">
+          <a href="/">首页</a>
+          <a href="/productos/">产品</a>
+          <a href="/sectores/">行业</a>
+          <a href="/guias/">指南</a>
+          <a href="/contacto/" class="cta-button">咨询</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+            <p>HC Electronics 专业生产同步时钟系统和 NTP 服务器。</p>
+          </div>
+          <div class="footer-section">
+            <h3>联系方式</h3>
+            <p>邮箱: {site.contactEmail}</p>
+            {site.whatsapp && <p>WhatsApp: {site.whatsapp}</p>}
+          </div>
+          <div class="footer-section">
+            <h3>快速链接</h3>
+            <ul>
+              <li><a href="/privacidad/">隐私政策</a></li>
+              <li><a href="/terminos/">使用条款</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 HC Electronics. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      .site-header {
+        background: #f9f9f9;
+        border-bottom: 1px solid #ddd;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0066cc;
+      }
+
+      .site-name {
+        font-size: 0.875rem;
+        color: #666;
+      }
+
+      .main-nav {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a {
+        color: #333;
+      }
+
+      .main-nav a:hover {
+        color: #0066cc;
+      }
+
+      .cta-button {
+        background: #0066cc;
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+
+      .cta-button:hover {
+        background: #0052a3;
+        color: white !important;
+      }
+
+      .site-content {
+        min-height: 60vh;
+        padding: 3rem 0;
+      }
+
+      .site-footer {
+        background: #333;
+        color: #fff;
+        padding: 3rem 0 1rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+      }
+
+      .footer-section a {
+        color: #ccc;
+      }
+
+      .footer-section a:hover {
+        color: #fff;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1rem;
+        border-top: 1px solid #555;
+        color: #999;
+      }
+    </style>
+  </body>
+</html>

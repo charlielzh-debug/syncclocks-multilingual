@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+import { generateProductSchema } from '../../config/seo';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const schema = generateProductSchema({
+  name: '同步时钟系统',
+  description: 'HC Electronics 专业提供同步时钟系统和 NTP 服务器，为全球企业提供精准的时间同步解决方案。',
+  image: '/product-clock.jpg',
+  priceRange: 'Contact for pricing',
+  rating: {
+    value: 4.8,
+    count: 150
+  }
+});
+
+const title = '产品 - 同步时钟系统和 NTP 服务器';
+const description = '浏览 HC Electronics 的完整产品线，包括模拟时钟、数字时钟、IP 时钟和 NTP 服务器。';
+---
+
+<BaseLayout 
+  title={title}
+  description={description}
+  keywords={['产品', '同步时钟', 'NTP 服务器', '网络时钟']}
+  slug="/productos/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <h1>我们的产品</h1>
+    <p class="lead">探索 HC Electronics 的完整产品线，为您的行业提供定制化时间同步解决方案。</p>
+
+    <section class="products-overview">
+      <div class="product-overview-card">
+        <h2>模拟时钟</h2>
+        <div class="product-details">
+          <div class="product-image">
+            <div class="placeholder">📍</div>
+          </div>
+          <div class="product-info">
+            <h3>特点</h3>
+            <ul>
+              <li>传统指针设计，可靠耐用</li>
+              <li>被动式无源时钟，无需电源</li>
+              <li>安装简便，兼容所有同步系统</li>
+              <li>各种尺寸选择（6"-24"）</li>
+            </ul>
+            <a href="/productos/relojes-analogicos/" class="btn btn-secondary">查看详情</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-overview-card">
+        <h2>数字时钟</h2>
+        <div class="product-details">
+          <div class="product-image">
+            <div class="placeholder">🕐</div>
+          </div>
+          <div class="product-info">
+            <h3>特点</h3>
+            <ul>
+              <li>LED/LCD 高亮显示，易于远距离查看</li>
+              <li>支持 12/24 小时格式</li>
+              <li>多种安装选择（壁挂、台式、吸顶）</li>
+              <li>低功耗设计，长期运行经济高效</li>
+            </ul>
+            <a href="/productos/relojes-digitales/" class="btn btn-secondary">查看详情</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-overview-card">
+        <h2>IP 时钟</h2>
+        <div class="product-details">
+          <div class="product-image">
+            <div class="placeholder">🌐</div>
+          </div>
+          <div class="product-info">
+            <h3>特点</h3>
+            <ul>
+              <li>通过网络（Ethernet）连接，支持 PoE 供电</li>
+              <li>远程管理和监控功能</li>
+              <li>工业级可靠性，支持恶劣环境</li>
+              <li>集成 Web 管理界面，配置简便</li>
+            </ul>
+            <a href="/productos/relojes-ip/" class="btn btn-secondary">查看详情</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-overview-card">
+        <h2>NTP 服务器</h2>
+        <div class="product-details">
+          <div class="product-image">
+            <div class="placeholder">🖥️</div>
+          </div>
+          <div class="product-info">
+            <h3>特点</h3>
+            <ul>
+              <li>支持 GPS 和北斗双卫星定位</li>
+              <li>亚毫秒级精度，支持 NTP 和 PTP 协议</li>
+              <li>可同步数千台设备</li>
+              <li>红冗设计，系统可用性 99.99% +</li>
+            </ul>
+            <a href="/productos/servidor-ntp/" class="btn btn-secondary">查看详情</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Specs Comparison -->
+    <section class="tech-comparison">
+      <h2>产品对比表</h2>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>特性</th>
+              <th>模拟时钟</th>
+              <th>数字时钟</th>
+              <th>IP 时钟</th>
+              <th>NTP 服务器</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>供电方式</th>
+              <td>无源（被动）</td>
+              <td>AC 220V / DC 24V</td>
+              <td>PoE 或 AC/DC</td>
+              <td>AC 220V + 电池备份</td>
+            </tr>
+            <tr>
+              <th>精度</th>
+              <td>±1 秒/月</td>
+              <td>±0.5 秒/月</td>
+              <td>±10ms</td>
+              <td>±1μs (GPS/北斗)</td>
+            </tr>
+            <tr>
+              <th>网络连接</th>
+              <td>否</td>
+              <td>否</td>
+              <td>Ethernet (10/100/1000)</td>
+              <td>Ethernet + GPS/北斗</td>
+            </tr>
+            <tr>
+              <th>远程管理</th>
+              <td>否</td>
+              <td>否</td>
+              <td>是（Web 管理）</td>
+              <td>是（SNMP/Web）</td>
+            </tr>
+            <tr>
+              <th>适用场景</th>
+              <td>学校、医院、办公</td>
+              <td>工厂、商业、基础设施</td>
+              <td>数据中心、工业 4.0</td>
+              <td>金融、电信、科研</td>
+            </tr>
+            <tr>
+              <th>安装难度</th>
+              <td>极易</td>
+              <td>简单</td>
+              <td>中等</td>
+              <td>较复杂</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>需要帮助选择合适的产品？</h2>
+        <p>我们的专业团队可以根据您的具体需求推荐最优方案。</p>
+        <a href="/contacto/" class="btn btn-primary btn-large">获取咨询</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .lead {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .products-overview {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .product-overview-card {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .product-overview-card h2 {
+    margin-top: 0;
+    color: #0066cc;
+  }
+
+  .product-details {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .product-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder {
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    background: white;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+  }
+
+  .product-info h3 {
+    margin-top: 0;
+  }
+
+  .product-info ul {
+    margin: 1rem 0;
+    padding-left: 1.5em;
+  }
+
+  .product-info li {
+    margin-bottom: 0.5rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #0066cc;
+    color: white;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .btn:hover {
+    background: #0052a3;
+  }
+
+  .btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+  }
+
+  .btn-secondary:hover {
+    background: #e0e0e0;
+  }
+
+  .btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+
+  .tech-comparison {
+    margin: 3rem 0;
+  }
+
+  .comparison-table {
+    overflow-x: auto;
+  }
+
+  .comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comparison-table th {
+    background: #0066cc;
+    color: white;
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .comparison-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .comparison-table tr:nth-child(even) {
+    background: #f9f9f9;
+  }
+
+  .cta-section {
+    background: #0066cc;
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    text-align: center;
+    margin: 3rem 0;
+  }
+
+  .cta-section h2 {
+    color: white;
+    margin-top: 0;
+  }
+
+  .cta-section .btn {
+    background: white;
+    color: #0066cc;
+  }
+
+  .cta-section .btn:hover {
+    background: #f0f0f0;
+  }
+
+  @media (max-width: 768px) {
+    .product-details {
+      grid-template-columns: 1fr;
+    }
+
+    .placeholder {
+      width: 100%;
+      max-width: 150px;
+      margin: 0 auto;
+    }
+  }
+</style>

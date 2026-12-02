@@ -1,0 +1,168 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  siteId?: string;
+}
+
+const { title, description, slug, siteId } = Astro.props;
+---
+
+<style>
+  .breadcrumb {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.5rem;
+    color: #ccc;
+  }
+
+  .breadcrumb a {
+    color: #0066cc;
+  }
+
+  .content-section {
+    margin: 2rem 0;
+  }
+
+  .content-section h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .content-section h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .faq-section {
+    margin: 2rem 0;
+  }
+
+  .faq-item {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-question {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  .faq-answer {
+    color: #666;
+  }
+
+  .comparison-table {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .comparison-table table {
+    min-width: 100%;
+  }
+
+  .comparison-table th {
+    background: #f5f5f5;
+    font-weight: 600;
+  }
+
+  .comparison-table td {
+    padding: 0.75rem;
+  }
+
+  .comparison-table tr:nth-child(even) {
+    background: #f9f9f9;
+  }
+
+  .info-box {
+    background: #e8f4fd;
+    border-left: 4px solid #0066cc;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+
+  .warning-box {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+
+  .success-box {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+
+  .cta-inline {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .cta-inline a {
+    display: inline-block;
+    margin-top: 1rem;
+  }
+
+  .related-posts {
+    background: #f9f9f9;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 3rem 0;
+  }
+
+  .related-posts h3 {
+    margin-top: 0;
+  }
+
+  .related-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .related-links a {
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    display: block;
+    transition: all 0.2s;
+  }
+
+  .related-links a:hover {
+    border-color: #0066cc;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+  }
+</style>
+
+<div class="page-wrapper">
+  <ul class="breadcrumb">
+    <li><a href="/">首页</a></li>
+    <li>{title}</li>
+  </ul>
+
+  <slot />
+</div>

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+---
+
+<BaseLayout
+  title={`Solicitud Recibida | ${site.companyName}`}
+  description="Gracias por su consulta. Nuestro equipo le responderá en menos de 24 horas hábiles."
+  slug="/contacto/gracias/"
+  siteId={siteId}
+>
+  <div class="container">
+    <div class="thanks-wrapper">
+      <div class="thanks-icon">✓</div>
+      <h1>¡Solicitud recibida!</h1>
+      <p class="lead">Gracias por contactar con HC Electronics.</p>
+      <p>Su solicitud de cotización ha sido enviada a <strong>{site.contactEmail}</strong>.<br/>
+      Nuestro equipo técnico le responderá en menos de <strong>24 horas hábiles</strong>.</p>
+      <p>Para urgencias puede escribir directamente a <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+      <div class="thanks-actions">
+        <a href="/" class="btn-primary">Volver al inicio</a>
+        <a href="/productos/" class="btn-secondary">Ver productos</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .thanks-wrapper {
+    max-width: 600px;
+    margin: 4rem auto;
+    text-align: center;
+  }
+  .thanks-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #0066cc;
+    color: #fff;
+    font-size: 2.5rem;
+    line-height: 72px;
+    margin: 0 auto 1.5rem;
+  }
+  .lead {
+    font-size: 1.25rem;
+    color: #444;
+  }
+  .thanks-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: #0066cc;
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .btn-secondary {
+    border: 2px solid #0066cc;
+    color: #0066cc;
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #0052a3; color: #fff; }
+  .btn-secondary:hover { background: #f0f6ff; }
+</style>

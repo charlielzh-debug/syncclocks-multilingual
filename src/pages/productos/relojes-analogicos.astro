@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+import { generateProductSchema, generateFAQSchema } from '../../config/seo';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const title = 'Relojes Analógicos Sincronizados: Guía y Cotización | HC Electronics';
+const description = 'Relojes analógicos sincronizados de manecillas con precisión de ±1 ms. Opciones PoE, inalámbricas y con piloto de minutos. Especificaciones, precios y guía de selección para oficinas, hospitales y fábricas.';
+
+const faqs = [
+  {
+    q: '¿Cómo se sincroniza un reloj analógico?',
+    a: 'Un reloj analógico sincronizado recibe la hora desde un reloj maestro o servidor NTP mediante impulsos eléctricos, señal inalámbrica o red IP. Al recibir la señal, las manecillas se ajustan automáticamente a la hora oficial, sin ajuste manual y sin acumulación de desviaciones.'
+  },
+  {
+    q: '¿Qué precisión tienen los relojes analógicos sincronizados?',
+    a: 'Los modelos de HC Electronics mantienen una desviación máxima de ±1 segundo al día en modo autónomo y ±1 milisegundo respecto al reloj maestro cuando están conectados al sistema de sincronización.'
+  },
+  {
+    q: '¿Necesito un reloj maestro para cada edificio?',
+    a: 'No necesariamente. Un solo servidor NTP o reloj maestro puede sincronizar todos los relojes de un campus siempre que exista cobertura de red o señal inalámbrica entre edificios. Para grandes campus se recomienda evaluar un esquema maestro secundario.'
+  },
+  { q: '¿Los relojes analógicos sincronizados funcionan durante un corte de luz?', a: 'Sí. Los modelos con pila de respaldo mantienen el movimiento durante cortes de energía y se resincronizan automáticamente al restaurarse la alimentación o la señal.' },
+  { q: '¿Qué diámetro de reloj necesito para mi sala?', a: 'Como regla general, el diámetro en centímetros debe ser aproximadamente la distancia máxima de lectura en metros dividida entre 4. Una sala de 8 m necesita un reloj de 30 cm aprox.; un pasillo de 25 m, un modelo de 50-60 cm.' },
+  { q: '¿Puedo combinar relojes analógicos y digitales en el mismo sistema?', a: 'Sí. Todos los sistemas de HC Electronics aceptan relojes analógicos y digitales simultáneamente sobre la misma fuente de tiempo, lo que permite usar analógicos en salas y digitales en zonas de producción o datos.' },
+  { q: '¿Cuál es el plazo de entrega de un pedido de relojes analógicos?', a: 'El plazo estándar de fabricación es de 2 a 4 semanas según la cantidad, más el tiempo de envío (5-8 días por aire vía DHL/FedEx, o 30-40 días por mar para volúmenes grandes).' }
+];
+
+const schema = [
+  generateProductSchema({
+    name: 'Relojes analógicos sincronizados',
+    description: 'Relojes de manecillas sincronizados por NTP, señal inalámbrica o impulsos de reloj maestro, con precisión de ±1 ms.',
+    domain: site.domain,
+    brand: 'HC Electronics',
+    category: 'Relojes sincronizados'
+  }),
+  generateFAQSchema(faqs)
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['relojes analógicos sincronizados', 'reloj analógico NTP', 'reloj de pared PoE', 'precio relojes sincronizados', 'reloj maestro analógico']}
+  slug="/productos/relojes-analogicos/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a> <span>/</span> <a href="/productos/">Productos</a> <span>/</span> <span aria-current="page">Relojes analógicos</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Relojes analógicos sincronizados</h1>
+      <p class="direct-answer">
+        Los relojes analógicos sincronizados de HC Electronics son relojes de manecillas que
+        reciben la hora oficial desde un reloj maestro o servidor NTP. Con precisión de
+        ±1 milisegundo, instalación por PoE, señal inalámbrica o cableado de impulsos, y
+        diámetros de 20 a 60 cm, son la opción más económica y discreta para mantener la misma
+        hora exacta en oficinas, hospitales y fábricas.
+      </p>
+      <div class="intro-cta">
+        <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+        <a href="#especificaciones" class="btn btn-secondary">Ver especificaciones</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>¿Por qué elegir un reloj analógico sincronizado?</h2>
+      <p>En la mayoría de las instalaciones, los relojes analógicos siguen siendo la elección
+      preferida para salas de espera, pasillos y despachos: su lectura instantánea desde
+      cualquier ángulo, su estética sobria y su coste inferior a los modelos digitales los
+      hacen ideales para despliegues masivos. El problema del reloj analógico convencional
+      no es el formato, sino la deriva: un reloj de cuarzo común pierde o gana hasta 30
+      segundos al mes, y con decenas de relojes en una instalación las diferencias se
+      acumulan en minutos.</p>
+      <p>Un sistema de relojes analógicos sincronizados elimina esa deriva en origen: todos
+      los relojes comparten una única fuente de verdad. HC Electronics fabrica tres familias
+      de relojes analógicos sincronizados, según la infraestructura de cada cliente.</p>
+    </section>
+
+    <section>
+      <h2 id="modelos">Familias de relojes analógicos sincronizados</h2>
+      <h3>1. Relojes analógicos IP con PoE</h3>
+      <p>Diseñados para edificios con red de datos estructurada. Cada reloj se conecta al
+      switch PoE y obtiene la hora de un servidor NTP interno. Alimentación y datos por el
+      mismo cable UTP, sin instalaciones eléctricas adicionales. Son la opción recomendada
+      cuando existe cableado de red en las paredes.</p>
+      <h3>2. Relojes analógicos inalámbricos</h3>
+      <p>Sincronizados por señal de radio de largo alcance (hasta 250 m en interior, según
+      estructura). Solo requieren alimentación eléctrica estándar. Ideales para edificios
+      antiguos sin cableado de datos o cuando no se desea intervenir la infraestructura.</p>
+      <h3>3. Relojes analógicos con impulso de reloj maestro</h3>
+      <p>El formato clásico de instalaciones industriales: un reloj maestro central envía
+      impulsos eléctricos minuto a minuto por un par de cables dedicado. Máxima robustez,
+      vida útil de más de 10 años y coste operativo mínimo. Compatible con relojes maestros
+      existentes de otros fabricantes.</p>
+    </section>
+
+    <section id="especificaciones">
+      <h2>Especificaciones técnicas</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Diámetros disponibles</th><td>20 cm · 30 cm · 40 cm · 50 cm · 60 cm</td></tr>
+          <tr><th>Modos de sincronización</th><td>NTP/IP · inalámbrico · impulso de reloj maestro</td></tr>
+          <tr><th>Precisión respecto al maestro</th><td>±1 ms (NTP) · ±50 ms (inalámbrico) · ±1 s/día (impulso)</td></tr>
+          <tr><th>Deriva autónoma (sin señal)</th><td>≤ ±1 s/día (cristal con compensación TCXO)</td></tr>
+          <tr><th>Alimentación</th><td>PoE IEEE 802.3af (IP) · 220 V AC / 24 V DC · pila AA de respaldo</td></tr>
+          <tr><th>Autonomía con pila de respaldo</th><td>3 años (movimiento) · 72 h (memoria de hora)</td></tr>
+          <tr><th>Rango de temperatura</th><td>0 °C a 50 °C (almacenamiento: -20 °C a 60 °C)</td></tr>
+          <tr><th>Humedad relativa</th><td>10 % a 90 % (sin condensación)</td></tr>
+          <tr><th>Ruido acústico del mecanismo</th><td>&lt; 30 dB (movimiento de cuarzo silencioso)</td></tr>
+          <tr><th>Material de carcasa</th><td>Aluminio anodizado (PoE/inalámbrico) · poliamida reforzada (impulso)</td></tr>
+          <tr><th>Certificaciones</th><td>CE · FCC · RoHS · ISO 9001</td></tr>
+          <tr><th>Vida útil de diseño</th><td>10+ años (con mantenimiento preventivo)</td></tr>
+          <tr><th>Coste de mantenimiento anual</th><td>Mínimo (cambio de pila cada 3 años: ~3 €)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseLayout>

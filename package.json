@@ -9,7 +9,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "build:mx": "SITE_URL=https://mx.syncclocks.com npm run build",
+    "build:sa": "SITE_URL=https://sa.syncclocks.com npm run build",
+    "build:br": "SITE_URL=https://br.syncclocks.com npm run build",
+    "build:es": "SITE_URL=https://es.syncclocks.com npm run build",
+    "build:all": "npm run build:mx && npm run build:sa && npm run build:br && npm run build:es"
   },
   "dependencies": {
     "astro": "^7.4.14"

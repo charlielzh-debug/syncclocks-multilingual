@@ -1,0 +1,393 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const title = `Contacto y Cotización | ${site.companyName}`;
+const description = 'Solicite una cotización de relojes sincronizados, servidores NTP y sistemas de sincronización horaria. Respuesta garantizada en menos de 24 horas hábiles.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  'name': 'Contacto y Cotización',
+  'url': `https://${site.domain}/contacto/`,
+  'description': description,
+  'mainEntity': {
+    '@type': 'Organization',
+    'name': site.companyName,
+    'email': site.contactEmail,
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'contactType': 'sales',
+      'email': site.contactEmail,
+      'availableLanguage': ['es', 'en', 'zh']
+    }
+  }
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['cotización relojes sincronizados', 'contacto HC Electronics', 'precio servidor NTP', 'solicitar cotización relojes IP']}
+  slug="/contacto/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a> <span>/</span> <span aria-current="page">Contacto</span>
+    </nav>
+
+    <section class="contact-intro">
+      <h1>Contacto y Cotización</h1>
+      <p class="intro-answer">
+        Para solicitar una cotización de relojes sincronizados, servidores NTP o sistemas de
+        sincronización horaria, complete el formulario de esta página o escriba directamente a
+        {site.contactEmail}. Todas las consultas de {site.companyName} se centralizan en un único
+        buzón, con respuesta garantizada en menos de 24 horas hábiles y asesoría técnica
+        gratuita en español.
+      </p>
+    </section>
+
+    <div class="contact-grid">
+      <section class="form-section">
+        <h2>Formulario de Cotización</h2>
+        <form
+          id="quote-form"
+          class="quote-form"
+          method="POST"
+          action="https://formsubmit.co/info@syncclocks.com"
+        >
+          <input type="hidden" name="_subject" value={`[Cotización] ${site.domain}`} />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value={`https://${site.domain}/contacto/gracias/`} />
+          <input type="hidden" name="sitio_origen" value={site.domain} />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Ej: Carlos Mendoza" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / Institución</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Ej: Hospital General de México" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="carlos@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+52 55 0000 0000" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pais">País *</label>
+              <select id="pais" name="pais" required>
+                <option value="">Seleccione su país</option>
+                <option value="México">México</option>
+                <option value="España">España</option>
+                <option value="Colombia">Colombia</option>
+                <option value="Argentina">Argentina</option>
+                <option value="Chile">Chile</option>
+                <option value="Perú">Perú</option>
+                <option value="Ecuador">Ecuador</option>
+                <option value="Arabia Saudita">Arabia Saudita</option>
+                <option value="Otros">Otro país</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tipo_proyecto">Tipo de proyecto *</label>
+              <select id="tipo_proyecto" name="tipo_proyecto" required>
+                <option value="">Seleccione una opción</option>
+                <option value="Relojes analógicos sincronizados">Relojes analógicos sincronizados</option>
+                <option value="Relojes digitales IP">Relojes digitales IP</option>
+                <option value="Servidor NTP">Servidor NTP</option>
+                <option value="Sistema completo (relojes + servidor)">Sistema completo (relojes + servidor)</option>
+                <option value="OEM / fabricación a medida">OEM / fabricación a medida</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sector">Sector</label>
+              <select id="sector" name="sector">
+                <option value="">Seleccione su sector</option>
+                <option value="Hospital / Salud">Hospital / Salud</option>
+                <option value="Educación">Educación</option>
+                <option value="Industria / Fábrica">Industria / Fábrica</option>
+                <option value="Aeropuerto / Transporte">Aeropuerto / Transporte</option>
+                <option value="Centro de datos / TI">Centro de datos / TI</option>
+                <option value="Gobierno">Gobierno</option>
+                <option value="Distribuidor / Integrador">Distribuidor / Integrador</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cantidad">Cantidad aproximada de relojes</label>
+              <input type="number" id="cantidad" name="cantidad" min="1" placeholder="Ej: 20" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Detalles del proyecto *</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="5"
+              required
+              placeholder="Describa su proyecto: superficie a cubrir, tipos de relojes, requisitos especiales, fecha de instalación..."
+            ></textarea>
+          </div>
+
+          <div class="form-group form-check">
+            <input type="checkbox" id="privacidad" name="privacidad_aceptada" value="sí" required />
+            <label for="privacidad">
+              Acepto la <a href="/privacidad/">política de privacidad</a> y el tratamiento de mis datos
+              para responder a esta consulta.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">Enviar Solicitud de Cotización</button>
+        </form>
+      </section>
+
+      <aside class="contact-info">
+        <h2>Información Directa</h2>
+        <div class="info-card">
+          <h3>Correo electrónico</h3>
+          <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+          <p class="info-note">Todas las consultas de los sitios regionales se centralizan en este buzón.</p>
+        </div>
+        <div class="info-card">
+          <h3>Horario de atención</h3>
+          <p>Lunes a viernes, 9:00 – 18:00 (GMT+8)</p>
+          <p class="info-note">Respuesta garantizada en menos de 24 horas hábiles.</p>
+        </div>
+        <div class="info-card">
+          <h3>Idiomas de atención</h3>
+          <p>Español · English · 中文</p>
+        </div>
+        <div class="info-card">
+          <h3>¿Qué incluye la respuesta?</h3>
+          <ul>
+            <li>Cotización con precios FOB y CIF</li>
+            <li>Recomendación técnica según su proyecto</li>
+            <li>Plazos de fabricación y envío</li>
+            <li>Opciones de instalación y soporte</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="faq-section">
+      <h2>Preguntas Frecuentes sobre Cotizaciones</h2>
+
+      <div class="faq-item">
+        <h3>¿Cuánto tarda la respuesta a una solicitud de cotización?</h3>
+        <p>Respondemos todas las consultas en menos de 24 horas hábiles. Las solicitudes recibidas
+        durante el fin de semana se atienden el lunes siguiente. Para urgencias, indíquelo en el
+        campo de detalles del proyecto y priorizaremos su consulta.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Cuál es la cantidad mínima de pedido?</h3>
+        <p>Para relojes sincronizados estándar, la cantidad mínima es de 10 unidades. Los
+        servidores NTP pueden solicitarse en unidades individuales. Los proyectos OEM aceptan
+        volúmenes personalizados desde 50 unidades.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Envían a mi país?</h3>
+        <p>Sí. Enviamos a toda Latinoamérica, España, Oriente Medio y Europa mediante DHL, FedEx
+        o transporte marítimo según el volumen. La cotización incluye opciones FOB (puerto de
+        origen) y CIF (puerto de destino).</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Ofrecen precios para distribuidores?</h3>
+        <p>Sí, contamos con tarifas especiales para distribuidores e integradores de sistemas.
+        Seleccione "Distribuidor / Integrador" en el campo de sector e indique su volumen estimado
+        anual en los detalles del proyecto.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Puedo solicitar una muestra antes del pedido completo?</h3>
+        <p>Sí, es posible adquirir una unidad de muestra para evaluación antes de confirmar un
+        pedido mayor. El coste de la muestra se descuenta del pedido final si este se realiza
+        en los 90 días siguientes.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Qué información debo incluir para una cotización precisa?</h3>
+        <p>Indique el número de relojes, las dimensiones del área a cubrir, el tipo de
+        infraestructura de red disponible (PoE, WiFi, cableado tradicional) y si ya cuenta con
+        un servidor de tiempo. Con estos datos preparamos una propuesta técnica y económica
+        completa.</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    font-size: 0.875rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .breadcrumb a {
+    color: #0066cc;
+  }
+
+  .contact-intro {
+    margin-bottom: 3rem;
+  }
+
+  .intro-answer {
+    font-size: 1.125rem;
+    color: #444;
+    max-width: 800px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .quote-form {
+    background: #f9fbff;
+    border: 1px solid #d6e4f7;
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.375rem;
+    color: #222;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #c8d4e5;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: 2px solid #0066cc;
+    border-color: #0066cc;
+  }
+
+  .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .form-check input {
+    width: auto;
+    margin-top: 0.25rem;
+  }
+
+  .form-check label {
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: #555;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: #0066cc;
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-submit:hover {
+    background: #0052a3;
+  }
+
+  .contact-info .info-card {
+    background: #f5f7fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-info h3 {
+    font-size: 1.05rem;
+    margin-top: 0;
+  }
+
+  .contact-info ul {
+    margin-left: 1.25em;
+  }
+
+  .info-note {
+    font-size: 0.85rem;
+    color: #777;
+  }
+
+  .faq-section {
+    max-width: 800px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 1rem 0;
+  }
+
+  .faq-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+</style>
