@@ -2,6 +2,7 @@
 import { getSiteConfig } from '../config/sites';
 import { generateHreflangs } from '../config/seo';
 import { PAGES } from '../config/pages';
+import { t, type Language } from '../config/i18n';
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ interface Props {
 
 const { title, description, keywords = [], image, slug = '/', siteId, schema } = Astro.props;
 const site = getSiteConfig(siteId);
+const lang = (siteId || 'es') as Language;
 
 // 生成所有语言版本的 hreflang
 const hreflangs = generateHreflangs(slug, [
@@ -187,11 +189,11 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
           <span class="site-name">{site.companyName}</span>
         </div>
         <nav class="main-nav">
-          <a href="/">首页</a>
-          <a href="/productos/">产品</a>
-          <a href="/sectores/">行业</a>
-          <a href="/guias/">指南</a>
-          <a href="/contacto/" class="cta-button">咨询</a>
+          <a href="/">{t(lang, 'nav.home')}</a>
+          <a href="/productos/">{t(lang, 'nav.products')}</a>
+          <a href="/sectores/">{t(lang, 'nav.industries')}</a>
+          <a href="/guias/">{t(lang, 'nav.guides')}</a>
+          <a href="/contacto/" class="cta-button">{t(lang, 'nav.consulting')}</a>
         </nav>
       </div>
     </header>
@@ -204,24 +206,24 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
       <div class="container">
         <div class="footer-content">
           <div class="footer-section">
-            <h3>关于我们</h3>
-            <p>HC Electronics 专业生产同步时钟系统和 NTP 服务器。</p>
+            <h3>{t(lang, 'footer.company')}</h3>
+            <p>HC Electronics fabrica sistemas de sincronización horaria y servidores NTP de precisión profesional.</p>
           </div>
           <div class="footer-section">
-            <h3>联系方式</h3>
-            <p>邮箱: {site.contactEmail}</p>
+            <h3>{t(lang, 'footer.contact')}</h3>
+            <p>Email: {site.contactEmail}</p>
             {site.whatsapp && <p>WhatsApp: {site.whatsapp}</p>}
           </div>
           <div class="footer-section">
-            <h3>快速链接</h3>
+            <h3>{t(lang, 'footer.guides')}</h3>
             <ul>
-              <li><a href="/privacidad/">隐私政策</a></li>
-              <li><a href="/terminos/">使用条款</a></li>
+              <li><a href="/privacidad/">{t(lang, 'footer.privacy')}</a></li>
+              <li><a href="/terminos/">{t(lang, 'footer.terms')}</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 HC Electronics. All rights reserved.</p>
+          <p>{t(lang, 'footer.copyright')}</p>
         </div>
       </div>
     </footer>
