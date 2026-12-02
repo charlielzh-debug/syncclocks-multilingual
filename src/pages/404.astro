@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteId = Astro.params.site || 'es';
+---
+
+<BaseLayout
+  title="404 - Página no encontrada"
+  description="La página que buscas no existe."
+  slug="/404/"
+  siteId={siteId}
+>
+  <div class="container" style="text-align: center; padding: 4rem 0;">
+    <h1 style="font-size: 3rem; color: #0066cc; margin-bottom: 1rem;">404</h1>
+    <h2 style="margin-bottom: 1rem;">Página no encontrada</h2>
+    <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">
+      Disculpa, la página que buscas no existe o ha sido movida.
+    </p>
+    <a href="/" class="btn" style="
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: #0066cc;
+      color: #fff;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+    ">
+      Volver al inicio
+    </a>
+  </div>
+</BaseLayout>
