@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+import { generateProductSchema, generateFAQSchema } from '../../config/seo';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const title = 'Relojes IP con PoE: Gestión Centralizada | HC Electronics';
+const description = 'Relojes sincronizados con conexión IP de Ethernet, alimentados por PoE. Gestión remota por web, múltiples zonas horarias, monitoreo en tiempo real. Cotización para redes corporativas.';
+
+const faqs = [
+  { q: '¿Qué significa PoE en un reloj sincronizado?', a: 'PoE (Power over Ethernet) es una tecnología que envía energía eléctrica y datos a través del mismo cable de red Ethernet. Un reloj IP con PoE necesita solamente un cable UTP conectado a un switch PoE; no requiere instalación eléctrica aparte ni corrientes de 220 V en las paredes.' },
+  { q: '¿Puedo gestionar todos los relojes IP desde una única pantalla?', a: 'Sí. El panel de control web centralizado muestra todos los relojes, permite cambiar la zona horaria de varios a la vez, ajustar brillo, ver estado de batería, y programar eventos sin visitar cada reloj.' },
+  { q: '¿Qué sucede si se corta la conectividad de red?', a: 'Los relojes IP tienen batería interna que almacena la hora. Si falla la red, el reloj continúa funcionando con su propio cristal durante 7-10 días antes de necesitar resincronización. Al restaurarse la red, se resincronizan automáticamente.' },
+  { q: '¿Es segura una instalación de relojes IP en una red corporativa?', a: 'Sí. Los relojes IP comunican solo lectura de hora (NTP puerto 123) o impulsos de sincronización internos. No transmiten datos confidenciales, se pueden aislar en VLAN, y su acceso se restringe a administrador. No interfieren con otras aplicaciones.' },
+  { q: '¿Cuál es la diferencia entre un reloj IP y un reloj "inteligente" conectado a WiFi?', a: 'Un reloj IP usa Ethernet dedicado, más confiable y de menor latencia en entornos corporativos. Los reloj wifi son móviles pero dependen del ancho de banda compartido y pueden ser menos precisos en ambientes con interferencia de radio.' },
+  { q: '¿Puedo incluir relojes IP en una red existente sin añadir switch PoE?', a: 'Sí, si su red actual cuenta con switches PoE. Si no, puede añadir inyectores PoE inline (PoE splitter) a bajo costo para alimentar relojes conectados a switches tradicionales.' },
+  { q: '¿Qué ventajas tiene un reloj IP sincronizado versus un reloj IP comercial estándar?', a: 'Un reloj comercial estándar solo sincroniza la hora con el NTP de red, pero acumula deriva cuando se desconecta. Un reloj IP sincronizado de HC Electronics mantiene múltiples fuentes (NTP, GPS, reloj maestro) y recupera precisión milisegundo incluso después de interrupciones prolongadas.' }
+];
+
+const schema = [
+  generateProductSchema({
+    name: 'Relojes IP con PoE',
+    description: 'Relojes sincronizados por Ethernet/PoE con gestión centralizada, múltiples zonas horarias y control web.',
+    domain: site.domain,
+    brand: 'HC Electronics',
+    category: 'Relojes sincronizados'
+  }),
+  generateFAQSchema(faqs)
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['reloj IP PoE', 'reloj ethernet sincronizado', 'reloj IP gestión centralizada', 'reloj de pared PoE']}
+  slug="/productos/relojes-ip/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a> <span>/</span> <a href="/productos/">Productos</a> <span>/</span> <span aria-current="page">Relojes IP</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Relojes IP con PoE</h1>
+      <p class="direct-answer">
+        Los relojes IP de HC Electronics se alimentan y sincronizan íntegramente por un único
+        cable Ethernet (PoE 802.3af). Ofrecen gestión remota por interfaz web, múltiples
+        zonas horarias simultáneas, sincronización de milisegundos y almacenamiento automático
+        de la hora durante interrupciones. Son la opción estándar en campus universitarios,
+        hospitales con red cableada y centros de datos.
+      </p>
+      <div class="intro-cta">
+        <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+        <a href="#especificaciones" class="btn btn-secondary">Ver especificaciones</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>¿Por qué un reloj IP con PoE?</h2>
+      <p>Un reloj IP transforma cada reloj en un nodo de red. En lugar de conectar líneas de
+      corriente a cada salas, se tira un único cable Ethernet que aporta datos y energía.
+      El administrador de TI cambia la zona horaria de 50 relojes desde el panel de control
+      sin salir de la oficina. Se registra el estado de cada reloj, se detectan desconexiones,
+      y se envían alertas si un reloj falla.</p>
+      <p>En suma, el modelo IP es mantenimiento cero respecto al modelo tradicional: sin
+      visitas repetidas a cada salas, sin sincronización manual, sin registros dispersos.</p>
+    </section>
+
+    <section>
+      <h2>Capacidades de los relojes IP</h2>
+      <h3>Gestión centralizada</h3>
+      <p>Panel web que muestra todos los relojes, estados de conexión, niveles de batería y
+      marca temporal del último resincronismo. Cambio de zona horaria, brillo y eventos sin
+      tocar cada reloj.</p>
+      <h3>Múltiples zonas horarias</h3>
+      <p>Un reloj IP puede mostrar dos o tres zonas horarias simultáneamente. Útil en
+      aeropuertos, sedes internacionales y centros de coordinación global.</p>
+      <h3>Resiliencia y backup</h3>
+      <p>Batería interna de 7-10 días de autonomía. Si se cae la red, el reloj mantiene la
+      hora con su propio cristal y se resincronizan automáticamente al restaurarse la conexión.</p>
+      <h3>Integración con sistemas de TI</h3>
+      <p>Los relojes IP publican su hora mediante NTP estándar, integrable con sistemas de
+      autenticación empresarial (Kerberos, LDAP) que dependen de reloj exacto.</p>
+    </section>
+
+    <section id="especificaciones">
+      <h2>Especificaciones técnicas</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Tipo de pantalla</th><td>LED de alta luminosidad · LCD de bajo consumo</td></tr>
+          <tr><th>Alimentación</th><td>PoE IEEE 802.3af (48 V DC, 350 mA típico)</td></tr>
+          <tr><th>Conexión de red</th><td>Ethernet 10/100 Mbps RJ45</td></tr>
+          <tr><th>Protocolo de sincronización</th><td>NTP v3/v4 · SNTP · impulso de reloj maestro por UDP</td></tr>
+          <tr><th>Precisión respecto a maestro</th><td>±1 ms (con NTP de red estable)</td></tr>
+          <tr><th>Zona horaria secundaria</th><td>Sí (mostrada en línea 2)</td></tr>
+          <tr><th>Batería de respaldo</th><td>Litio recargable · 7-10 días de autonomía</td></tr>
+          <tr><th>Panel de control</th><td>Web (HTML5), accesible desde navegador · sin software instalable</td></tr>
+          <tr><th>Seguridad</th><td>HTTPS · autenticación básica · aislamiento en VLAN · sin puertos SSH</td></tr>
+          <tr><th>Altura de dígito</th><td>5 cm · 10 cm · 15 cm · 20 cm</td></tr>
+          <tr><th>Brillo</th><td>Automático por sensor LDR · 10 niveles · ajustable por horario</td></tr>
+          <tr><th>Rango de temperatura</th><td>0 °C a 50 °C (almacenamiento: -20 °C a 60 °C)</td></tr>
+          <tr><th>Humedad</th><td>10 % a 90 % sin condensación</td></tr>
+          <tr><th>Certificaciones</th><td>CE · FCC · RoHS · IP54 (frontal)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Comparativa: PoE vs alimentación separada</h2>
+      <table>
+        <thead>
+          <tr><th>Aspecto</th><th>Reloj IP con PoE</th><th>Reloj IP 220V tradicional</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cables requeridos</td><td>1 (Ethernet)</td><td>2 (red + corriente)</td></tr>
+          <tr><td>Instalación eléctrica</td><td>No, usa infraestructura de red</td><td>Sí, requiere electricista</td></tr>
+          <tr><td>Coste de instalación</td><td>Bajo (reutiliza cableado)</td><td>Alto (nuevo circuito por piso)</td></tr>
+          <tr><td>Mantenimiento</td><td>Centralizado</td><td>Disperso o manual</td></tr>
+          <tr><td>Precisión</td><td>±1 ms</td><td>±1 ms</td></tr>
+          <tr><td>Escalabilidad</td><td>Alta (agregue relojes sin obra)</td><td>Limitada por circuitos existentes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="faq-section">
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map(f => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="cta-inline">
+      <h2>¿Le interesan relojes IP para su red corporativa?</h2>
+      <p>Consulte la infraestructura de red disponible (PoE, switches, subnets) y le
+      enviaremos una propuesta con modelo, cantidad y plazo de envío en 24 horas.</p>
+      <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb { font-size: 0.875rem; color: #666; margin-bottom: 2rem; }
+  .breadcrumb a { color: #0066cc; }
+  .page-intro { margin-bottom: 3rem; }
+  .direct-answer { font-size: 1.1rem; color: #444; max-width: 800px; }
+  .intro-cta { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px; font-weight: 600; }
+  .btn-primary { background: #0066cc; color: #fff; }
+  .btn-primary:hover { background: #0052a3; }
+  .btn-secondary { background: #f0f0f0; color: #333; }
+  section { margin-bottom: 3rem; }
+  .spec-table th { width: 40%; }
+  .faq-item { border-bottom: 1px solid #e5e5e5; padding: 1rem 0; }
+  .faq-item h3 { font-size: 1.1rem; }
+  .cta-inline { background: #f5f9ff; border-radius: 8px; padding: 2rem; text-align: center; }
+</style>

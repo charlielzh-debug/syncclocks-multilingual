@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+import { generateProductSchema, generateFAQSchema } from '../../config/seo';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const title = 'Relojes Digitales Sincronizados LED: Especificaciones | HC Electronics';
+const description = 'Relojes digitales LED sincronizados con fecha, temperatura y cuenta atrás. Legibilidad hasta 50 m, gestión centralizada y opciones PoE. Compare modelos y solicite cotización.';
+
+const faqs = [
+  { q: '¿Qué diferencia hay entre un reloj digital sincronizado y uno convencional?', a: 'Un reloj digital convencional depende de su cristal interno y deriva hasta 30 segundos al mes. Un reloj digital sincronizado recibe la hora de un servidor NTP o reloj maestro y se corrige automáticamente, por lo que todos los relojes de la instalación muestran siempre la misma hora exacta.' },
+  { q: '¿Qué información puede mostrar además de la hora?', a: 'Además de la hora (formato 12/24 h), los modelos con display alfanumérico muestran fecha, día de la semana, temperatura interior, zonas horarias múltiples y modos de cuenta atrás o cuenta ascendente para eventos y turnos.' },
+  { q: '¿Se ven bien en salas con luz solar directa?', a: 'Sí. Los displays de alta luminosidad (hasta 2000 mcd) son legibles bajo luz solar directa. En interiores normales, el brillo se ajusta automáticamente mediante sensor de luz para evitar deslumbramiento nocturno.' },
+  { q: '¿Puedo mostrar la hora de dos zonas horarias a la vez?', a: 'Sí. Los modelos de doble línea muestran simultáneamente dos zonas horarias, útil para aeropuertos, salas de operaciones internacionales y centros de coordinación con sedes en varios países.' },
+  { q: '¿Qué altura de dígito necesito para mi sala?', a: 'Regla práctica: altura de dígito en cm = distancia máxima de lectura en m × 2,5. Para 10 m de distancia, dígitos de 25 cm; para 30 m, dígitos de 75 cm.' },
+  { q: '¿Los relojes digitales sincronizados incluyen timbre o alarma?', a: 'Los modelos con módulo de programación permiten asociar hasta 100 eventos de timbre o alarma visual, sincronizados con los cambios de turno o de clase de toda la instalación.' },
+  { q: '¿Qué mantenimiento requiere un reloj digital LED sincronizado?', a: 'Prácticamente ninguno: sin piezas mecánicas en movimiento, la vida útil del display LED supera las 100.000 horas (más de 11 años de funcionamiento continuo).' }
+];
+
+const schema = [
+  generateProductSchema({
+    name: 'Relojes digitales sincronizados LED',
+    description: 'Relojes digitales LED con fecha, temperatura y multi-zona horaria, sincronizados por NTP con gestión centralizada.',
+    domain: site.domain,
+    brand: 'HC Electronics',
+    category: 'Relojes sincronizados'
+  }),
+  generateFAQSchema(faqs)
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['relojes digitales sincronizados', 'reloj LED NTP', 'reloj digital de pared PoE', 'reloj digital con fecha y temperatura']}
+  slug="/productos/relojes-digitales/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a> <span>/</span> <a href="/productos/">Productos</a> <span>/</span> <span aria-current="page">Relojes digitales</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Relojes digitales sincronizados LED</h1>
+      <p class="direct-answer">
+        Los relojes digitales sincronizados de HC Electronics muestran hora, fecha y temperatura
+        en displays LED de alta legibilidad (hasta 50 m), sincronizados con un servidor NTP o
+        reloj maestro central. Con alturas de dígito de 5 a 25 cm, brillo automático y gestión
+        centralizada por IP, son la elección estándar para fábricas, aeropuertos, laboratorios
+        y salas de coordinación.
+      </p>
+      <div class="intro-cta">
+        <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+        <a href="#especificaciones" class="btn btn-secondary">Ver especificaciones</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>¿Cuándo elegir un reloj digital en lugar de uno analógico?</h2>
+      <p>El reloj digital sincronizado domina en los entornos donde la hora se lee de lejos,
+      con poca luz o mientras se realizan otras tareas: líneas de producción, zonas de
+      logística, salas de control y laboratorios. Un display LED de 10 cm de dígito es
+      legible a 40 metros, distancia a la que un reloj analógico de 60 cm resulta ilegible.</p>
+      <p>Además, el display digital permite información que el analógico no puede ofrecer:
+      fecha, día de la semana, temperatura, zona horaria secundaria y cuenta atrás para
+      eventos. En combinaciones típicas, muchas instalaciones usan relojes analógicos en
+      oficinas y pasillos, y digitales en producción y zonas comunes amplias, todos sobre
+      la misma fuente de tiempo.</p>
+    </section>
+
+    <section>
+      <h2>Modelos disponibles</h2>
+      <h3>Reloj digital de línea simple</h3>
+      <p>Hora en formato 12/24 h. La opción más económica para pasillos, despachos y salas
+      de espera. Disponible con sincronización NTP/IP, inalámbrica o por impulso.</p>
+      <h3>Reloj digital de doble línea</h3>
+      <p>Hora + fecha, o dos zonas horarias simultáneas. Diseñado para aeropuertos, salas
+      de operaciones internacionales y empresas con sedes en varios países.</p>
+      <h3>Reloj digital multifunción</h3>
+      <p>Hora, fecha, día, temperatura y cuenta atrás programable para turnos y eventos.
+      Con módulo de timbre integrado para sincronizar cambios de turno en fábricas.</p>
+      <h3>Reloj digital de exterior</h3>
+      <p>Carcasa IP65 con display de muy alta luminosidad (2000 mcd), legible a plena luz
+      solar y resistente a lluvia y polvo. Para patios, andenes y aparcamientos.</p>
+    </section>
+
+    <section id="especificaciones">
+      <h2>Especificaciones técnicas</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Alturas de dígito</th><td>5 cm · 10 cm · 15 cm · 20 cm · 25 cm</td></tr>
+          <tr><th>Distancia de legibilidad</th><td>Hasta 50 m (dígito 25 cm)</td></tr>
+          <tr><th>Contenido del display</th><td>Hora · fecha · día · temperatura · 2.ª zona horaria · cuenta atrás</td></tr>
+          <tr><th>Formatos de hora</th><td>12 h (AM/PM) · 24 h, conmutable</td></tr>
+          <tr><th>Modos de sincronización</th><td>NTP/IP · inalámbrico · impulso de reloj maestro</td></tr>
+          <tr><th>Precisión respecto al maestro</th><td>±1 ms (NTP) · ±50 ms (inalámbrico)</td></tr>
+          <tr><th>Brillo</th><td>Automático por sensor · 8 niveles · hasta 2000 mcd (exterior)</td></tr>
+          <tr><th>Alimentación</th><td>PoE 802.3af · 220 V AC · 24 V DC</td></tr>
+          <tr><th>Vida útil del display</th><td>&gt; 100.000 h</td></tr>
+          <tr><th>Protección (exterior)</th><td>IP65</td></tr>
+          <tr><th>Temperatura de trabajo</th><td>-10 °C a 60 °C</td></tr>
+          <tr><th>Certificaciones</th><td>CE · FCC · RoHS</td></tr>
+          <tr><th>Eventos de timbre programables</th><td>Hasta 100 horarios por semana</td></tr>
+          <tr><th>Opciones de montaje</th><td>Pared · sobrepuesto · suspendido · doble cara</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Comparativa rápida: analógico vs digital</h2>
+      <table>
+        <thead>
+          <tr><th>Criterio</th><th>Analógico sincronizado</th><th>Digital sincronizado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Legibilidad a distancia</td><td>Hasta 25 m (60 cm de Ø)</td><td>Hasta 50 m (dígito 25 cm)</td></tr>
+          <tr><td>Fecha/temperatura</td><td>No</td><td>Sí</td></tr>
+          <tr><td>Coste por unidad</td><td>Inferior</td><td>Medio-alto</td></tr>
+          <tr><td>Estética</td><td>Clásica, discreta</td><td>Técnica, funcional</td></tr>
+          <tr><td>Zona horaria doble</td><td>No</td><td>Sí (doble línea)</td></tr>
+          <tr><td>Idóneo para</td><td>Oficinas, salas, pasillos</td><td>Producción, control, exterior</td></tr>
+        </tbody>
+      </table>
+      <p>Para un análisis completo, consulte nuestra <a href="/guias/relojes-ip-vs-analogicos/">guía comparativa de relojes IP y analógicos</a>.</p>
+    </section>
+
+    <section class="faq-section">
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map(f => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="cta-inline">
+      <h2>¿Necesita relojes digitales en su instalación?</h2>
+      <p>Envíenos la superficie y las distancias de lectura; le recomendamos el tamaño de
+      dígito adecuado y preparamos la cotización completa en 24 horas.</p>
+      <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb { font-size: 0.875rem; color: #666; margin-bottom: 2rem; }
+  .breadcrumb a { color: #0066cc; }
+  .page-intro { margin-bottom: 3rem; }
+  .direct-answer { font-size: 1.1rem; color: #444; max-width: 800px; }
+  .intro-cta { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px; font-weight: 600; }
+  .btn-primary { background: #0066cc; color: #fff; }
+  .btn-primary:hover { background: #0052a3; }
+  .btn-secondary { background: #f0f0f0; color: #333; }
+  section { margin-bottom: 3rem; }
+  .spec-table th { width: 40%; }
+  .faq-item { border-bottom: 1px solid #e5e5e5; padding: 1rem 0; }
+  .faq-item h3 { font-size: 1.1rem; }
+  .cta-inline { background: #f5f9ff; border-radius: 8px; padding: 2rem; text-align: center; }
+</style>

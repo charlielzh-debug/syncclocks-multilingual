@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+import { generateProductSchema, generateFAQSchema } from '../../config/seo';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const title = 'Servidor NTP con GPS/BeiDou: Sincronización de Precisión | HC Electronics';
+const description = 'Servidor NTP con antena GPS o BeiDou para sincronización de milisegundos. Respaldo de batería, múltiples salidas (NTP, PTP, impulso) y gestión web. Para centros de datos, laboratorios y redes críticas.';
+
+const faqs = [
+  { q: '¿Qué es un servidor NTP?', a: 'Un servidor NTP (Network Time Protocol) es una fuente central de hora exacta que todos los dispositivos de una red consultan para sincronizarse. Nuestros servidores reciben la hora del satélite GPS o BeiDou y la distribuyen a relojes, servidores y sistemas con precisión de milisegundos.' },
+  { q: '¿Cuál es la diferencia entre GPS y BeiDou?', a: 'GPS es el sistema estadounidense disponible en todo el mundo. BeiDou es el sistema chino, más preciso en Asia-Pacífico y con mejor cobertura en interior. Nuestros servidores aceptan ambas señales simultáneamente para máxima disponibilidad.' },
+  { q: '¿Qué sucede si pierde la señal de satélite?', a: 'El servidor incluye reloj interno (OCXO) que mantiene precisión de ±10 ppm (0,01 % del segundo) durante semanas sin satélite. Con batería de respaldo, puede funcionar 48 horas en completa autonomía.' },
+  { q: '¿Puedo instalar el servidor NTP en interior?', a: 'Las antenas GPS/BeiDou necesitan línea clara al cielo. Se recomienda instalación en azotea o exterior. Si debe estar en interior, se suministra extensión de cable (hasta 50 m) para colocar la antena en ventana o pared norte sin obstrucciones.' },
+  { q: '¿Cuántos relojes puede sincronizar un servidor NTP?', a: 'Un servidor NTP puede servir a 1000+ clientes simultáneamente. Para máxima redundancia, se recomiendan dos servidores NTP primarios en diferentes edificios, cada uno independiente e intercambiable.' },
+  { q: '¿Es posible sincronizar un servidor NTP desde otro servidor NTP?', a: 'Sí, en modo redundancia: varios servidores primarios con antena propia se sincronizan entre sí y comparten la responsabilidad de mantener la hora exacta en toda la red.' },
+  { q: '¿Qué protocolos de salida ofrece el servidor NTP?', a: 'Protocolo NTP estándar por UDP (puerto 123) · protocolo PTP IEEE-1588 para sistemas industriales · salida de impulso por terminal DB9 para relojes maestros tradicionales.' }
+];
+
+const schema = [
+  generateProductSchema({
+    name: 'Servidor NTP con GPS/BeiDou',
+    description: 'Fuente maestra de hora con antena GPS/BeiDou, respaldo OCXO y batería. NTP, PTP e impulso.',
+    domain: site.domain,
+    brand: 'HC Electronics',
+    category: 'Servidores de tiempo'
+  }),
+  generateFAQSchema(faqs)
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['servidor NTP GPS', 'servidor NTP BeiDou', 'servidor de hora sincronizado', 'NTP stratum 1', 'servidor NTP para centros de datos']}
+  slug="/productos/servidor-ntp/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a> <span>/</span> <a href="/productos/">Productos</a> <span>/</span> <span aria-current="page">Servidor NTP</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Servidor NTP con GPS y BeiDou</h1>
+      <p class="direct-answer">
+        El servidor NTP de HC Electronics es la fuente central de hora para toda instalación.
+        Recibe señal de satélite GPS o BeiDou con precisión de nanosegundos y la distribuye
+        a través de NTP, PTP (IEEE 1588) e impulsos de reloj. Incluye respaldo OCXO y batería
+        para funcionar 48 horas sin satélite. Es la opción estándar en centros de datos,
+        laboratorios de calibración, redes de telecomunicaciones y operaciones críticas.
+      </p>
+      <div class="intro-cta">
+        <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+        <a href="#especificaciones" class="btn btn-secondary">Ver especificaciones</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Función del servidor NTP en un sistema de sincronización</h2>
+      <p>Mientras que los relojes (analógicos, digitales e IP) son clientes que consultan
+      la hora, el servidor NTP es la autoridad central. Sin servidor, cada reloj depende de
+      su propio cristal de cuarzo y acumula deriva. Con servidor NTP, todos los relojes
+      comparten una única fuente de verdad: la hora oficial del sistema GPS o BeiDou.</p>
+      <p>En una instalación típica hay un servidor NTP central (con antena en azotea) del cual
+      penden decenas de relojes. En grandes campus, se instalan dos servidores primarios
+      (redundancia) sincronizados entre sí, formando una estructura maestro-maestro.</p>
+    </section>
+
+    <section>
+      <h2>Modalidades de operación</h2>
+      <h3>Modo GPS + BeiDou (redundante)</h3>
+      <p>El servidor recibe ambas señales simultáneamente. Si falla una constelación, automáticamente
+      cambia a la otra. Disponibilidad máxima para aplicaciones críticas.</p>
+      <h3>Modo GPS único</h3>
+      <p>Configuración económica para clientes que solo necesitan GPS. Válida en la mayoría
+      de regiones salvo zonas de interferencia significativa.</p>
+      <h3>Modo reloj atómico simulado</h3>
+      <p>Con el reloj interno OCXO, el servidor mantiene precisión de clase atómica (±10 ppm)
+      durante 72 horas sin satélite. Útil como respaldo en caso de interferencia prolongada.</p>
+    </section>
+
+    <section id="especificaciones">
+      <h2>Especificaciones técnicas</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Entrada de satélite</th><td>GPS + BeiDou (redundancia simultánea)</td></tr>
+          <tr><th>Precisión de satélite</th><td>±50 ns respecto a hora UTC</td></tr>
+          <tr><th>Reloj interno (oscilador)</th><td>OCXO temperatura compensada</td></tr>
+          <tr><th>Estabilidad sin satélite</th><td>±10 ppm / 10 ppm = ±0.01 % (modo holdover)</td></tr>
+          <tr><th>Autonomía holdover con batería</th><td>48 horas</td></tr>
+          <tr><th>Estratum IEEE 1305</th><td>Estrato 1 (con satélite) · Estrato 1' (holdover con OCXO)</td></tr>
+          <tr><th>Salida NTP</th><td>UDP puerto 123 · múltiples clientes simultáneos</td></tr>
+          <tr><th>Salida PTP (IEEE-1588)</th><td>Ethernet · para aplicaciones industriales exigentes</td></tr>
+          <tr><th>Salida de impulso</th><td>DB9 · 1 PPS · para relojes maestros analógicos tradicionales</td></tr>
+          <tr><th>Alimentación</th><td>220 V AC o 48 V DC · 30 W nominal</td></tr>
+          <tr><th>Rango de temperatura</th><td>0 °C a 50 °C (almacenamiento -20 a 60 °C)</td></tr>
+          <tr><th>Tamaño de antena</th><td>Omnidireccional integrada · extensión 50 m disponible</td></tr>
+          <tr><th>Certificaciones</th><td>CE · FCC · RoHS · EN 300 328</td></tr>
+          <tr><th>Vida útil de diseño</th><td>10+ años (batería reemplazable cada 3-5 años)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Comparativa: Servidores de tiempo</h2>
+      <table>
+        <thead>
+          <tr><th>Tipo</th><th>Precisión</th><th>Respaldo</th><th>Uso típico</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GPS/BeiDou (nuestro)</td><td>±50 ns</td><td>OCXO 48 h + batería</td><td>Centros datos, telecomunicaciones</td></tr>
+          <tr><td>Solo NTP de internet</td><td>±100 ms</td><td>Ninguno</td><td>Oficinas, aplicaciones no críticas</td></tr>
+          <tr><td>Reloj atómico de cesio</td><td>±1 ns</td><td>Continuo</td><td>Laboratorios de calibración</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="faq-section">
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map(f => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="cta-inline">
+      <h2>¿Necesita un servidor NTP para su red?</h2>
+      <p>Consulte la ubicación de la antena, el número de relojes a sincronizar y si requiere
+      redundancia. Le preparamos la propuesta completa en 24 horas.</p>
+      <a href="/contacto/" class="btn btn-primary">Solicitar información</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb { font-size: 0.875rem; color: #666; margin-bottom: 2rem; }
+  .breadcrumb a { color: #0066cc; }
+  .page-intro { margin-bottom: 3rem; }
+  .direct-answer { font-size: 1.1rem; color: #444; max-width: 800px; }
+  .intro-cta { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px; font-weight: 600; }
+  .btn-primary { background: #0066cc; color: #fff; }
+  .btn-primary:hover { background: #0052a3; }
+  .btn-secondary { background: #f0f0f0; color: #333; }
+  section { margin-bottom: 3rem; }
+  .spec-table th { width: 40%; }
+  .faq-item { border-bottom: 1px solid #e5e5e5; padding: 1rem 0; }
+  .faq-item h3 { font-size: 1.1rem; }
+  .cta-inline { background: #f5f9ff; border-radius: 8px; padding: 2rem; text-align: center; }
+</style>

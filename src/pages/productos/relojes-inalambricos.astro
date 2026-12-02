@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../../config/sites';
+import { generateProductSchema, generateFAQSchema } from '../../config/seo';
+
+const siteId = Astro.params.site || 'es';
+const site = getSiteConfig(siteId);
+
+const title = 'Relojes Sincronizados Inalámbricos: Sin Cables | HC Electronics';
+const description = 'Relojes sincronizados por radio inalámbrica (hasta 250 m) con precisión ±50 ms. Sin obra, instalación rápida. Modelos analógicos y digitales con alimentación estándar. Perfectos para edificios antiguos.';
+
+const faqs = [
+  { q: '¿Cómo funciona la sincronización inalámbrica?', a: 'Un reloj maestro o servidor transmite una señal de radio cada minuto con la hora exacta. Todos los relojes inalámbricos reciben esa señal y ajustan sus manecillas o display instantáneamente, sin necesidad de cables ni red.' },
+  { q: '¿Cuál es el alcance de la señal inalámbrica?', a: 'El rango típico es de 100-150 m en interior con línea clara (pared de yeso). En estructuras de hormigón reforzado, el alcance se reduce a 30-50 m. Se pueden añadir repetidores para ampliar cobertura en grandes edificios.' },
+  { q: '¿Hay interferencia con WiFi o móviles?', a: 'No. Los relojes inalámbricos de HC Electronics usan frecuencia dedicada (típicamente 868 MHz o 915 MHz según región), diferente a WiFi (2.4 GHz), 4G/5G y Bluetooth. Coexisten sin interferencia.' },
+  { q: '¿Necesito instalar un reloj maestro específico?', a: 'Sí. El maestro inalámbrico se instala en zona central (azotea o pasillo principal) y emite la señal que todos los relojes reciben. Funciona con batería o corriente continua y tiene batería de respaldo de años.' },
+  { q: '¿Cuál es la precisión respecto a la hora real?', a: 'Los relojes inalámbricos mantienen ±50 ms respecto al maestro. Suficiente para todo uso práctico: cambios de turno, coordinación de clase, eventos. No es aplicable a nivel industrial exigente (que necesita ±1 ms con NTP).' },
+  { q: '¿Se resincronizan si pierde la señal un rato?', a: 'Sí. Si se pierde la señal 10 minutos, los relojes continúan con su propio cristal (con pequeña deriva). Al restaurarse la señal, se resincronizan automáticamente.' },
+  { q: '¿Puedo tener relojes inalámbricos y por cable en el mismo sistema?', a: 'No recomendado. Es mejor mantener sistemas separados: inalámbricos en un edificio o piso, y tradicionales/NTP en otro. Si necesita mezclar, consulte sobre nuestro modelo híbrido.' },
+  { q: '¿Cuál es el coste de instalación de un sistema inalámbrico?', a: 'Mínimo: solo se instala el maestro y se cuelgan los relojes inalámbricos. No hay obras de electricista, no hay cableado. La instalación típica de 20-30 relojes toma 1-2 jornadas.' }
+];
+
+const schema = [
+  generateProductSchema({
+    name: 'Relojes sincronizados inalámbricos',
+    description: 'Relojes por radio inalámbrica con rango hasta 250 m, precisión ±50 ms, instalación sin obra.',
+    domain: site.domain,
+    brand: 'HC Electronics',
+    category: 'Relojes sincronizados'
+  }),
+  generateFAQSchema(faqs)
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['relojes inalámbricos sincronizados', 'reloj de pared sin cables', 'sincronización por radio', 'reloj inalámbrico de precisión']}
+  slug="/productos/relojes-inalambricos/"
+  siteId={siteId}
+  schema={schema}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a> <span>/</span> <a href="/productos/">Productos</a> <span>/</span> <span aria-current="page">Relojes inalámbricos</span>
+    </nav>
+
+    <section class="page-intro">
+      <h1>Relojes sincronizados inalámbricos</h1>
+      <p class="direct-answer">
+        Los relojes inalámbricos de HC Electronics reciben la hora por radio desde un maestro
+        central, sin cables de datos ni corriente. Con rango de hasta 250 m en interior, precisión
+        de ±50 ms y disponibles en modelos analógicos y digitales, son la solución rápida para
+        edificios antiguos, reformas y zonas donde no es viable el cableado de red o de reloj
+        maestro.
+      </p>
+      <div class="intro-cta">
+        <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
+        <a href="#especificaciones" class="btn btn-secondary">Ver especificaciones</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>¿Cuándo elegir sincronización inalámbrica?</h2>
+      <p>La sincronización inalámbrica es la opción preferida cuando:</p>
+      <ul>
+        <li><strong>Edificio antiguo</strong>: No existe cableado de red estructurado y no se desea hacer obra en paredes.</li>
+        <li><strong>Reforma rápida</strong>: Se necesitan relojes sincronizados en semanas, no meses.</li>
+        <li><strong>Campus dispersos</strong>: Varios edificios separados por patios o callejones, difíciles de cablear.</li>
+        <li><strong>Almacenes</strong>: Naves de altura variable donde un cableado maestro único sufre caídas tensionales.</li>
+        <li><strong>Requisito de precisión ±50 ms</strong>: Suficiente para coordinación de turnos, cambios de clase, eventos; no para sistemas industriales exigentes.</li>
+      </ul>
+      <p>La sincronización inalámbrica <strong>no</strong> es recomendable si necesita precisión ±1 ms o mejor (use NTP con servidor GPS en su lugar).</p>
+    </section>
+
+    <section>
+      <h2>Componentes del sistema inalámbrico</h2>
+      <h3>Reloj maestro inalámbrico</h3>
+      <p>Se instala en zona central (azotea, pasillo principal) y transmite la hora cada minuto.
+      Puede alimentarse por batería (autonomía 2-3 años) o corriente, y incluye batería de respaldo.
+      Tamaños compactos (20-30 cm) para discretion.</p>
+      <h3>Relojes esclavos inalámbricos</h3>
+      <p>Reciben la señal del maestro. Disponibles en modelos analógicos (manecillas) y digitales
+      (LED/LCD). Se alimentan por corriente estándar (220 V) o batería (3-5 años de autonomía
+      típica), con pequeña batería de respaldo para 24-72 horas sin corriente.</p>
+      <h3>Repetidores inalámbricos (opcional)</h3>
+      <p>En edificios grandes o de hormigón denso, se pueden instalar repetidores que amplían el
+      rango de señal sin necesidad de cableado adicional.</p>
+    </section>
+
+    <section id="especificaciones">
+      <h2>Especificaciones técnicas</h2>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Rango de transmisión</th><td>100-150 m (interior, línea clara) · 30-50 m (hormigón reforzado) · 250+ m con repetidor</td></tr>
+          <tr><th>Frecuencia</th><td>868 MHz (Europa) · 915 MHz (Norteamérica) · 2.4 GHz (Asia Pacífico) según regulación local</td></tr>
+          <tr><th>Protocolo</th><td>Propietario de HC Electronics (no compatible con otros fabricantes)</td></tr>
+          <tr><th>Precisión respecto al maestro</th><td>±50 ms típico · ±100 ms en condiciones difíciles</td></tr>
+          <tr><th>Intervalo de sincronización</th><td>Cada 1 minuto (ajustable 1-30 min)</td></tr>
+          <tr><th>Canales disponibles</th><td>16 canales independientes (para sistemas múltiples sin interferencia)</td></tr>
+          <tr><th>Alimentación maestro</th><td>Batería recargable (2-3 años) · 220 V AC / 24 V DC</td></tr>
+          <tr><th>Alimentación esclavos</th><td>220 V AC (típico) · batería 3-5 años (modelos portátiles)</td></tr>
+          <tr><th>Batería de respaldo esclavos</th><td>24-72 horas de funcionamiento sin corriente principal</td></tr>
+          <tr><th>Rango de temperatura</th><td>0 °C a 50 °C (almacenamiento -20 °C a 60 °C)</td></tr>
+          <tr><th>Humedad relativa</th><td>10-90 % sin condensación</td></tr>
+          <tr><th>Certificaciones</th><td>CE · FCC · ISED (Canadá) · RoHS</td></tr>
+          <tr><th>Vida útil de diseño</th><td>7+ años</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Configuración típica de instalación</h2>
+      <p><strong>Escenario 1: Oficina de 2 plantas, 15 relojes</strong></p>
+      <ul>
+        <li>Maestro en azotea o patio interior (zona central).</li>
+        <li>Relojes esclavos en cada oficina, pasillo y sala común.</li>
+        <li>Rango de 100 m + línea clara entre plantas = cobertura sin repetidor.</li>
+        <li>Tiempo de instalación: 1 día.</li>
+      </ul>
+      <p><strong>Escenario 2: Campus con 3 edificios separados</strong></p>
+      <ul>
+        <li>Maestro en edificio central (azotea).</li>
+        <li>Repetidores en azoteas de edif. norte y sur para ampliar rango.</li>
+        <li>Relojes esclavos en cada edificio.</li>
+        <li>Tiempo de instalación: 2-3 días (incluye ubicación óptima de repetidores).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Comparativa: Inalámbrico vs cableado</h2>
+      <table>
+        <thead>
+          <tr><th>Aspecto</th><th>Inalámbrico</th><th>NTP por cable</th><th>Reloj maestro por cable</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Precisión</td><td>±50 ms</td><td>±1 ms</td><td>±1 s/día</td></tr>
+          <tr><td>Instalación</td><td>Rápida, sin obra</td><td>Requiere cableado de red</td><td>Requiere pares de cable dedicados</td></tr>
+          <tr><td>Coste inicial</td><td>Bajo-medio</td><td>Medio-alto (infraestructura)</td><td>Bajo (solo cableado simple)</td></tr>
+          <tr><td>Mantenimiento</td><td>Mínimo</td><td>Centralizado (por TI)</td><td>Disperso o manual</td></tr>
+          <tr><td>Escalabilidad</td><td>Alta (añada relojes sin obra)</td><td>Limitada por red</td><td>Limitada por alcance de cable</td></tr>
+          <tr><td>Aplicación ideal</td><td>Oficinas, reforma rápida</td><td>Centros de datos, TI crítica</td><td>Industria, fábricas</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="faq-section">
+      <h2>Preguntas frecuentes</h2>
+      {faqs.map(f => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="cta-inline">
+      <h2>¿Interesado en sincronización inalámbrica?</h2>
+      <p>Consulte la estructura del edificio (plantas, materiales de construcción), número de
+      relojes y distancias. Le enviaremos un análisis de cobertura y cotización en 24 horas.</p>
+      <a href="/contacto/" class="btn btn-primary">Solicitar análisis</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb { font-size: 0.875rem; color: #666; margin-bottom: 2rem; }
+  .breadcrumb a { color: #0066cc; }
+  .page-intro { margin-bottom: 3rem; }
+  .direct-answer { font-size: 1.1rem; color: #444; max-width: 800px; }
+  .intro-cta { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px; font-weight: 600; }
+  .btn-primary { background: #0066cc; color: #fff; }
+  .btn-primary:hover { background: #0052a3; }
+  .btn-secondary { background: #f0f0f0; color: #333; }
+  section { margin-bottom: 3rem; }
+  .spec-table th { width: 40%; }
+  .faq-item { border-bottom: 1px solid #e5e5e5; padding: 1rem 0; }
+  .faq-item h3 { font-size: 1.1rem; }
+  .cta-inline { background: #f5f9ff; border-radius: 8px; padding: 2rem; text-align: center; }
+</style>
