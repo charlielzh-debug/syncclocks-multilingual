@@ -184,7 +184,7 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
       <div class="container">
         <div class="logo-section">
           <a href="/" class="logo">
-            <span class="logo-text">HC Electronics</span>
+            <img src="/logos/SYNC-CLOCKS-by-HC-Electronics.png" alt="SYNC CLOCKS by HC Electronics" class="logo-img" />
           </a>
           <span class="site-name">{site.companyName}</span>
         </div>
@@ -257,6 +257,13 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
         font-size: 1.5rem;
         font-weight: 700;
         color: #0066cc;
+        display: block;
+      }
+
+      .logo-img {
+        height: 32px;
+        width: auto;
+        display: block;
       }
 
       .site-name {
