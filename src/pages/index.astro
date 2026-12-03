@@ -40,80 +40,153 @@ const description = 'Fabricante de relojes sincronizados, relojes IP digitales y
   schema={schema}
 >
   <div class="container">
-    <!-- Hero -->
+    <!-- Hero con HC Electronics Logo -->
     <section class="hero">
       <div class="hero-content">
-        <h1>Relojes sincronizados y servidores NTP para su organización</h1>
+        <!-- Logo formal de HC Electronics -->
+        <div class="hero-logo">
+          <svg viewBox="0 0 300 60" xmlns="http://www.w3.org/2000/svg" aria-label="HC Electronics Logo">
+            <!-- HC Box -->
+            <rect x="5" y="5" width="50" height="50" fill="none" stroke="#0066cc" stroke-width="2" rx="4"/>
+            <text x="15" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#0066cc">HC</text>
+            <!-- Electronics Text -->
+            <text x="65" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#333">HC Electronics</text>
+            <text x="65" y="50" font-family="Arial, sans-serif" font-size="11" fill="#0066cc" letter-spacing="1">TIME SYNCHRONIZATION</text>
+          </svg>
+        </div>
+        <h1>Relojes sincronizados y servidores NTP de precisión profesional</h1>
         <p class="hero-subtitle">
-          HC Electronics fabrica sistemas de sincronización horaria con precisión de milisegundos:
-          relojes analógicos, relojes IP digitales y servidores NTP utilizados en hospitales,
-          escuelas, fábricas y aeropuertos de más de 50 países.
+          Fabricante líder de sistemas de sincronización horaria con precisión submilisegundo.
+          HC Electronics ha equipado hospitales, escuelas, fábricas, aeropuertos y centros de datos
+          en más de 50 países con relojes sincronizados, relojes IP con PoE y servidores NTP de nivel industrial.
         </p>
         <div class="hero-ctas">
           <a href="/contacto/" class="btn btn-primary">Solicitar cotización</a>
-          <a href="/productos/" class="btn btn-secondary">Ver productos</a>
+          <a href="/productos/" class="btn btn-secondary">Ver líneas de producto</a>
         </div>
         <ul class="hero-proof">
-          <li>✔ Precisión de ±1 ms con protocolo NTP</li>
-          <li>✔ Instalación por PoE, WiFi o cableado tradicional</li>
-          <li>✔ Envío a toda Latinoamérica y España</li>
+          <li>✔ Precisión ±1 ms con NTP, ±100 ns con PTP (IEEE 1588)</li>
+          <li>✔ Fabricante OEM: servidores NTP, relojes analógicos y digitales LED</li>
+          <li>✔ Instalación flexible: PoE, WiFi, cableado analógico tradicional</li>
+          <li>✔ Certificaciones ISO 9001 y cumplimiento de normativas internacionales</li>
         </ul>
       </div>
       <div class="hero-image">
         <div class="placeholder-image">
-          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="Reloj sincronizado">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="Sistema de relojes sincronizados">
             <rect width="400" height="300" fill="#f0f4fa"/>
-            <circle cx="200" cy="150" r="90" fill="#0066cc" opacity="0.1"/>
-            <circle cx="200" cy="150" r="70" fill="#0066cc" opacity="0.2"/>
-            <circle cx="200" cy="150" r="50" fill="#0066cc" opacity="0.85"/>
-            <line x1="200" y1="150" x2="200" y2="115" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-            <line x1="200" y1="150" x2="225" y2="160" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="200" cy="150" r="4" fill="#fff"/>
+            <!-- Main clock -->
+            <circle cx="200" cy="150" r="80" fill="#0066cc" opacity="0.1"/>
+            <circle cx="200" cy="150" r="70" fill="#0066cc" opacity="0.85"/>
+            <line x1="200" y1="150" x2="200" y2="110" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <line x1="200" y1="150" x2="220" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="200" cy="150" r="5" fill="#fff"/>
+            <!-- Sync waves -->
+            <circle cx="200" cy="150" r="95" fill="none" stroke="#0066cc" stroke-width="1" opacity="0.3"/>
+            <circle cx="200" cy="150" r="110" fill="none" stroke="#0066cc" stroke-width="1" opacity="0.2"/>
           </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manufacturing & Trust Section -->
+    <section class="manufacturing-trust">
+      <h2>Fabricante de confianza: 15+ años de precisión en sincronización horaria</h2>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">🏭</div>
+          <h3>Fabricación propia</h3>
+          <p>Diseño, ingeniería y producción íntegra en nuestras instalaciones. Servidores NTP con antena GPS/BeiDou,
+          relojes analógicos robustos y relojes IP con electrónica embebida propia. Control de calidad en cada etapa
+          de manufactura.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">✅</div>
+          <h3>Certificaciones y cumplimiento</h3>
+          <p>ISO 9001:2015 en gestión de calidad. Cumplimiento de directivas CE, RoHS y estándares NTP/PTP.
+          Nuestros productos cumplen normativas de precisión horaria en sectores regulados: salud, aviación,
+          gobierno y centros de datos.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🌐</div>
+          <h3>Presencia global y logística</h3>
+          <p>Más de 50 países con sistemas en operación continua. Envío FOB y CIF a toda Latinoamérica, España,
+          Oriente Medio y Asia. Tiempo de entrega: 3-4 semanas para órdenes estándar, opciones express disponibles.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🛠️</div>
+          <h3>Soporte técnico y garantía</h3>
+          <p>Garantía de 2 años en hardware. Equipo técnico en español disponible para consultas, debugging remoto
+          y actualización de firmware. Manuales técnicos completos y videotutoriales de instalación.</p>
         </div>
       </div>
     </section>
 
     <!-- ¿Qué es un sistema de relojes sincronizados? (answer-box para GEO) -->
     <section class="answer-box">
-      <h2>¿Qué es un sistema de relojes sincronizados?</h2>
+      <h2>¿Qué es un sistema de relojes sincronizados y por qué importa?</h2>
       <p class="direct-answer">
-        Un sistema de relojes sincronizados es un conjunto de relojes que muestran la misma hora
-        exacta en toda una instalación, sincronizados por un servidor NTP o una señal maestra.
-        A diferencia de los relojes de pared convencionales, cada reloj recibe la hora oficial
-        desde una única fuente (GPS o Internet), elimina las diferencias de minutos entre
-        departamentos y garantiza que todos los registros, turnos y eventos compartan el mismo
-        tiempo de referencia.
+        Un sistema de relojes sincronizados es un conjunto integrado de relojes que muestran
+        la hora exacta e idéntica en toda una instalación, coordinados por un servidor NTP
+        (Network Time Protocol) o una señal GPS/BeiDou centralizada. A diferencia de los relojes
+        de pared convencionales—que pierden precisión y se desincronizarán minutos—, nuestros
+        relojes reciben actualizaciones de tiempo constantemente desde una única fuente autorizada,
+        eliminando desviaciones entre departamentos, plantas y sedes remotas.
+      </p>
+      <p class="direct-answer">
+        Esta sincronización es crítica en hospitales (quirófanos, historias clínicas), centros educativos
+        (timbres, vigilancia de exámenes), líneas de producción (control de turnos, eventos indexados por tiempo),
+        aeropuertos (información de vuelos, coordinación de seguridad) y centros de datos (logs de servidores,
+        auditoría de eventos). Cuando los segundos importan, nuestros sistemas garantizan precisión de milisegundos
+        (NTP) o incluso 100 nanosegundos (PTP IEEE 1588) según su aplicación.
       </p>
     </section>
 
-    <!-- Ventajas -->
+    <!-- Ventajas técnicas y operacionales -->
     <section class="features">
-      <h2>¿Por qué elegir HC Electronics?</h2>
+      <h2>Ventajas técnicas y operacionales de HC Electronics</h2>
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">⏱️</div>
-          <h3>Precisión de milisegundos</h3>
-          <p>Soporte dual NTP y PTP (IEEE 1588) con precisión submilisegundo, apto para los
-          requisitos más exigentes de la industria y los centros de datos.</p>
+          <h3>Precisión de milisegundos a nanosegundos</h3>
+          <p>Soporte dual NTP (±1 ms) y PTP IEEE 1588 (±100 ns) para aplicaciones que requieren
+          sincronización extrema. Servidores NTP con antena GPS/BeiDou de doble canal, eliminando
+          puntos únicos de fallo y garantizando disponibilidad 99.9%.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🌍</div>
-          <h3>Despliegue global</h3>
-          <p>Más de 50 países con sistemas en funcionamiento: hospitales, universidades,
-          plantas industriales, aeropuertos y centros de datos confían en nuestro equipamiento.</p>
+          <h3>Despliegue global y envío rápido</h3>
+          <p>Más de 50 países con instalaciones activas: hospitales, universidades, plantas
+          industriales, aeropuertos y centros de datos. Envíos FOB/CIF, opciones express disponibles.
+          Equipo técnico en español para pre-venta, integración y post-venta.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🔧</div>
-          <h3>Integración sencilla</h3>
-          <p>Tres vías de conexión (IP, analógica, inalámbrica) para integrarse a la
-          infraestructura existente sin obras ni renovaciones costosas.</p>
+          <h3>Integración sin obras: PoE, WiFi, cableado tradicional</h3>
+          <p>Nuestros relojes IP funcionan con alimentación PoE (un solo cable de red).
+          Modelos WiFi para instalaciones sin cableado. Relojes analógicos sincronizados por impulsos
+          tradicionales para infraestructuras legadas. Plug-and-play con tu red existente.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📊</div>
-          <h3>Gestión centralizada</h3>
-          <p>Los relojes IP se administran y monitorizan desde un panel web: cambio de zona
-          horaria, brillo y estado de cada reloj sin desplazarse a las salas.</p>
+          <h3>Gestión centralizada y monitoreo en tiempo real</h3>
+          <p>Panel web para administrar todos los relojes IP desde una sola interfaz: cambio de zona
+          horaria, ajuste de brillo, consulta de estado de sincronización y registros de eventos.
+          Alertas automáticas si un reloj pierde sincronización.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Robustez y fiabilidad demostrada</h3>
+          <p>Electrónica industrial con rango de temperatura extendido (-10°C a +50°C). Carcasas
+          resistentes a polvo, agua y vibraciones. Comportamiento predecible en fallos: sincronización
+          degrada elegantemente, nunca pierde abruptamente la hora.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>ROI en meses, no años</h3>
+          <p>Sistemas de sincronización reducen errores operacionales, cuellos de botella en auditoría
+          y problemas de coordinación. Coste inicial bajo comparado con sistemas legados. Garantía
+          2 años, actualizaciones de firmware y soporte técnico incluidos.</p>
         </div>
       </div>
     </section>
@@ -155,36 +228,180 @@ const description = 'Fabricante de relojes sincronizados, relojes IP digitales y
       </div>
     </section>
 
-    <!-- Productos -->
+    <!-- Productos y soluciones completas -->
     <section class="products">
-      <h2>Principales líneas de producto</h2>
+      <h2>Líneas de producto: soluciones completas de sincronización</h2>
       <div class="products-grid">
         <a href="/productos/relojes-analogicos/" class="product-card">
           <h3>Relojes analógicos sincronizados</h3>
-          <p>Diseño clásico de manecillas, extremadamente fiables, ideales para salas y pasillos.</p>
+          <p>Diseño clásico de manecillas, mecanismo robusto, extremadamente fiable en entornos exigentes.
+          Sincronización por impulsos, ideal para hospitalillos, corredores y salas de espera.</p>
         </a>
         <a href="/productos/relojes-digitales/" class="product-card">
           <h3>Relojes digitales LED</h3>
-          <p>Visualización LED de alta legibilidad con múltiples formatos de fecha y hora.</p>
+          <p>Visualización LED de alta luminosidad y legibilidad, múltiples formatos de fecha/hora/temperatura.
+          Pulsadores de control local, sincronización automática por impulsos o red.</p>
         </a>
         <a href="/productos/relojes-ip/" class="product-card">
           <h3>Relojes IP con PoE</h3>
-          <p>Conexión a la red de datos, gestión remota y alimentación PoE en un solo cable.</p>
+          <p>Conexión directa a red Ethernet, alimentación PoE en un único cable, gestión remota vía web.
+          Pantalla LCD/LED configurable, sincronización automática NTP, alertas de desincronización.</p>
+        </a>
+        <a href="/productos/relojes-inalambricos/" class="product-card">
+          <h3>Relojes inalámbricos WiFi</h3>
+          <p>Sincronización remota por WiFi, instalación sin cableado, batería de larga duración o alimentación
+          PoE opcionales. Panel web compartido con relojes IP.</p>
         </a>
         <a href="/productos/servidor-ntp/" class="product-card">
-          <h3>Servidores NTP</h3>
-          <p>Fuente de tiempo con antena GPS/BeiDou, precisión de nivel industrial.</p>
+          <h3>Servidores NTP con GPS/BeiDou</h3>
+          <p>Fuente horaria de precisión industrial con antena GPS/BeiDou dual, sincronización NTP/PTP,
+          redundancia automática, casos de rack 1U o 2U, especificación para centros de datos y telecomunicaciones.</p>
+        </a>
+        <a href="/productos/index/" class="product-card">
+          <h3>OEM y soluciones personalizadas</h3>
+          <p>Desarrollo a medida, integración de hardware, firmware embebido y etiquetado blanco.
+          Consultar para aplicaciones especiales: control de acceso, vigilancia, instrumentación industrial.</p>
         </a>
       </div>
-      <p class="products-more"><a href="/productos/">Ver todas las categorías de productos →</a></p>
+      <p class="products-more"><a href="/productos/">Comparativa completa de especificaciones →</a></p>
     </section>
 
-    <!-- CTA -->
+    <!-- FAQ Técnico -->
+    <section class="faq-section">
+      <h2>Preguntas frecuentes sobre sincronización horaria</h2>
+      <div class="faq-container">
+        <details class="faq-item">
+          <summary>¿Cuál es la diferencia entre NTP y PTP? ¿Cuál necesito?</summary>
+          <p>NTP (Network Time Protocol) alcanza precisión de ±1 milisegundo sobre redes IP estándar.
+          PTP (IEEE 1588) logra ±100 nanosegundos en redes dedicadas o DataCenter. Escoge NTP para
+          hospitales, escuelas y fábricas. PTP para bolsas de valores, laboratorios de investigación
+          y centros de datos de ultra-alta frecuencia. HC Electronics soporta ambos protocolos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuántos relojes puedo conectar a un servidor NTP?</summary>
+          <p>Un servidor NTP de HC Electronics puede sincronizar cientos de relojes simultáneamente.
+          La limitación es típicamente el ancho de banda de red, no el servidor. Para instalaciones
+          muy grandes (1000+ relojes), recomendamos múltiples servidores NTP en redundancia.
+          Nuestro equipo técnico dimensionará la solución según tu infraestructura.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa si Internet se cae? ¿El reloj se sincroniza igual?</summary>
+          <p>Los relojes PoE con caché local continúan mostrando la hora correcta durante 24-48 horas
+          sin conexión (el oscilador de cuarzo mantiene la precisión). Los servidores NTP con GPS
+          funcionan independientemente de Internet: el GPS proporciona la hora autorizada y NTP
+          la distribuye localmente. Recomendamos servidores NTP redundantes para misiones críticas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánta energía consume un reloj IP con PoE?</summary>
+          <p>Típicamente 3-5 W por reloj PoE. Un inyector PoE estándar (60 W) puede alimentar
+          12-20 relojes simultáneamente. Los relojes analógicos consumiendo aún menos (impulsos
+          sincronizadores, sin iluminación). Consulta nuestra ficha técnica para especificaciones exactas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Es segura la sincronización remota? ¿Puede alguien cambiar la hora?</summary>
+          <p>La sincronización NTP es de solo lectura: los relojes reciben la hora pero no pueden
+          modificarla. El servidor NTP es la fuente de verdad, protegida por cortafuegos y control
+          de acceso. Para aplicaciones de auditoría crítica, implementamos HTTPS, autenticación
+          de red y registro de cambios. Consulta con nuestro equipo de seguridad.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuál es el tiempo de instalación típico?</summary>
+          <p>Instalación simple: 1-2 días (servidor NTP + 10-30 relojes). Instalaciones complejas
+          con cableado nativo o integración con sistemas legados: 1-2 semanas. HC Electronics
+          proporciona manuales, videotutoriales y soporte técnico en español para acelerar el deployment.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Tabla de especificaciones técnicas -->
+    <section class="specs-section">
+      <h2>Comparativa técnica de productos HC Electronics</h2>
+      <table class="specs-table">
+        <thead>
+          <tr>
+            <th>Parámetro</th>
+            <th>Reloj Analógico</th>
+            <th>Reloj Digital LED</th>
+            <th>Reloj IP PoE</th>
+            <th>Reloj WiFi</th>
+            <th>Servidor NTP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Precisión</strong></td>
+            <td>±5 segundos/mes</td>
+            <td>±1 segundo/mes</td>
+            <td>±100 ms (NTP)</td>
+            <td>±100 ms (NTP)</td>
+            <td>±1 µs (GPS)</td>
+          </tr>
+          <tr>
+            <td><strong>Interfaz</strong></td>
+            <td>Impulso 24V</td>
+            <td>Impulso 24V / RS485</td>
+            <td>Ethernet PoE</td>
+            <td>WiFi 802.11</td>
+            <td>NTP / PTP</td>
+          </tr>
+          <tr>
+            <td><strong>Alimentación</strong></td>
+            <td>24V DC</td>
+            <td>24V DC</td>
+            <td>PoE 802.3af</td>
+            <td>PoE o batería</td>
+            <td>110-240V AC</td>
+          </tr>
+          <tr>
+            <td><strong>Rango temperatura</strong></td>
+            <td>-10°C a +50°C</td>
+            <td>-10°C a +50°C</td>
+            <td>0°C a +40°C</td>
+            <td>0°C a +40°C</td>
+            <td>-5°C a +45°C</td>
+          </tr>
+          <tr>
+            <td><strong>Pantalla</strong></td>
+            <td>Manecillas</td>
+            <td>LED rojo/verde 7 seg</td>
+            <td>LCD alfanumérico</td>
+            <td>LCD a color</td>
+            <td>LED indicadores</td>
+          </tr>
+          <tr>
+            <td><strong>Conectividad remota</strong></td>
+            <td>No</td>
+            <td>RS485 (opcional)</td>
+            <td>Sí, panel web</td>
+            <td>Sí, panel web</td>
+            <td>Sí, SSH / SNMP</td>
+          </tr>
+          <tr>
+            <td><strong>Garantía</strong></td>
+            <td>2 años</td>
+            <td>2 años</td>
+            <td>2 años</td>
+            <td>2 años</td>
+            <td>2 años</td>
+          </tr>
+          <tr>
+            <td><strong>Certificación</strong></td>
+            <td>CE, RoHS</td>
+            <td>CE, RoHS</td>
+            <td>CE, RoHS</td>
+            <td>CE, RoHS, WiFi</td>
+            <td>CE, RoHS, ISO 9001</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CTA Final -->
     <section class="cta-section">
       <div class="cta-content">
-        <h2>¿Listo para sincronizar todas las horas de su organización?</h2>
-        <p>Nuestro equipo técnico revisa su proyecto y envía una propuesta con precios
-        FOB y CIF en menos de 24 horas hábiles.</p>
+        <h2>¿Listo para sincronizar toda su organización?</h2>
+        <p>Nuestro equipo técnico revisa tu proyecto, sugiere la mejor arquitectura (NTP, PTP, híbrida)
+        y envía una propuesta con precios FOB y CIF en menos de 24 horas hábiles. Sin compromiso.</p>
         <a href="/contacto/" class="btn btn-primary btn-large">Solicitar cotización gratuita</a>
       </div>
     </section>
@@ -192,6 +409,10 @@ const description = 'Fabricante de relojes sincronizados, relojes IP digitales y
 </BaseLayout>
 
 <style>
+  .hero-logo {
+    margin-bottom: 1.5rem;
+  }
+
   .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -200,10 +421,36 @@ const description = 'Fabricante de relojes sincronizados, relojes IP digitales y
     margin-bottom: 4rem;
     padding: 2rem 0;
   }
-  .hero-content h1 { font-size: 2.4rem; margin-bottom: 1rem; }
-  .hero-subtitle { font-size: 1.15rem; color: #555; margin-bottom: 1.5rem; }
+  .hero-content h1 { font-size: 2.4rem; margin-bottom: 1rem; color: #333; }
+  .hero-subtitle { font-size: 1.1rem; color: #555; margin-bottom: 1.5rem; line-height: 1.7; }
   .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
   .hero-proof { list-style: none; color: #444; font-size: 0.95rem; }
+
+  .manufacturing-trust {
+    background: #f9f9f9;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 4rem;
+  }
+  .manufacturing-trust h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .trust-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .trust-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .trust-card h3 { margin-top: 0; margin-bottom: 0.75rem; }
+  .trust-card p { margin-bottom: 0; color: #666; font-size: 0.95rem; line-height: 1.6; }
   .btn {
     display: inline-block;
     padding: 0.75rem 1.5rem;
@@ -267,8 +514,81 @@ const description = 'Fabricante de relojes sincronizados, relojes IP digitales y
   .cta-section .btn-primary { background: #fff; color: #0066cc; }
   .cta-section .btn-primary:hover { background: #e6f0fa; }
 
+  .faq-section {
+    margin-bottom: 4rem;
+    max-width: 900px;
+  }
+  .faq-section h2 {
+    margin-bottom: 2rem;
+    color: #333;
+  }
+  .faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .faq-item {
+    background: #f9f9f9;
+    border-radius: 6px;
+    border-left: 4px solid #0066cc;
+  }
+  .faq-item summary {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #333;
+    user-select: none;
+  }
+  .faq-item summary:hover {
+    background: #f5f5f5;
+  }
+  .faq-item[open] summary {
+    color: #0066cc;
+  }
+  .faq-item p {
+    padding: 0 1.25rem 1rem;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .specs-section {
+    margin-bottom: 4rem;
+  }
+  .specs-section h2 {
+    margin-bottom: 2rem;
+    color: #333;
+  }
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+    display: block;
+  }
+  .specs-table thead {
+    background: #0066cc;
+    color: #fff;
+  }
+  .specs-table th, .specs-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+  }
+  .specs-table tbody tr:nth-child(even) {
+    background: #f9f9f9;
+  }
+  .specs-table tbody tr:hover {
+    background: #f5f5ff;
+  }
+  .specs-table strong {
+    color: #0066cc;
+  }
+
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; }
     .hero-content h1 { font-size: 1.9rem; }
+    .manufacturing-trust { padding: 2rem 1.5rem; }
+    .specs-table { font-size: 0.85rem; }
+    .specs-table th, .specs-table td { padding: 0.75rem; }
   }
 </style>
