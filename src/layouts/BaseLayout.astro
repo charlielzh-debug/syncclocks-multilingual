@@ -186,7 +186,6 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
           <a href="/" class="logo">
             <img src="/logos/SYNC-CLOCKS-by-HC-Electronics.png" alt="SYNC CLOCKS by HC Electronics" class="logo-img" />
           </a>
-          <span class="site-name">{site.companyName}</span>
         </div>
         <nav class="main-nav">
           <a href="/">{t(lang, 'nav.home')}</a>
@@ -240,6 +239,12 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
         z-index: 100;
       }
 
+      .site-header .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
       .container {
         max-width: 1200px;
         margin: 0 auto;
@@ -249,8 +254,6 @@ const fullImageUrl = image ? `https://${site.domain}${image}` : `https://${site.
       .logo-section {
         display: flex;
         align-items: center;
-        gap: 1rem;
-        margin-bottom: 1rem;
       }
 
       .logo {
